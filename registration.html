@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Arches Amateur Boxing Club Registration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#111;
+color:white;
+padding:40px;
+}
+
+input,select{
+display:block;
+margin:10px 0;
+padding:10px;
+width:300px;
+}
+
+button{
+padding:12px;
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+h1{
+color:red;
+}
+
+h3{
+color:#ff4d4d;
+margin-top:25px;
+}
+
+#qrImage{
+margin-top:20px;
+display:none;
+border:3px solid red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Arches Amateur Boxing Club</h1>
+<h2>Register New Boxer</h2>
+
+<label for="Name">Name:</label>
+<input id="name" placeholder="First and Last Name">
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+
+<label for="Gender">Gender:</label>
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+
+<label for="Weight">Weight:</label>
+<input id="weight" type="number" step="0.1" placeholder="Weight (kg)">
+
+<h3>Address</h3>
+
+<input id="addressStreet" placeholder="Street Address">
+<input id="addressCity" placeholder="City">
+<input id="addressPostcode" placeholder="Postcode">
+
+
+<h3>Contact</h3>
+
+<input id="email" placeholder="Email">
+<input id="mobile" placeholder="Mobile Number">
+
+
+
+<h3>Emergency Contact</h3>
+
+<input id="emergencyName" placeholder="Emergency Contact Name">
+<input id="emergencyRelationship" placeholder="Relationship">
+<input id="emergencyNumber" placeholder="Contact Number">
+
+
+
+<h3>Free School Meals</h3>
+
+<select id="fsm">
+<option>Were or are you eligible for free school meals?</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+
+<button onclick="addBoxer()">Register Boxer</button>
+
+<p id="qrStatus"></p>
+
+<img id="qrImage">
+
+
+<script>
+
+const sheetUrl = "https://script.google.com/macros/s/AKfycbwUUOhiHGQon-Ch0_MpsGmD30qFDEN0Q4IPakbP7ScnH0_gAPuUDCBlTg_ExzkBBBN5_Q/exec";
+
+
+async function addBoxer(){
+
+let data = {
+
+action:"addBoxer",
+
+name:document.getElementById("name").value,
+dob:document.getElementById("dob").value,
+gender:document.getElementById("gender").value,
+
+addressStreet:document.getElementById("addressStreet").value,
+addressCity:document.getElementById("addressCity").value,
+addressPostcode:document.getElementById("addressPostcode").value,
+
+email:document.getElementById("email").value,
+mobile:document.getElementById("mobile").value,
+
+weight:document.getElementById("weight").value,
+
+emergencyName:document.getElementById("emergencyName").value,
+emergencyRelationship:document.getElementById("emergencyRelationship").value,
+emergencyNumber:document.getElementById("emergencyNumber").value,
+
+fsm:document.getElementById("fsm").value
+
+};
+
+
+let response = await fetch(sheetUrl, {
+
+method:"POST",
+body:JSON.stringify(data)
+
+});
+
+
+let result = await response.json();
+
+document.getElementById("qrStatus").innerText =
+"✅ Boxer registered! Boxer ID: " + result.boxerId;
+
+
+// Generate QR code automatically
+
+let qrUrl =
+"https://chart.googleapis.com/chart?chs=250x250&cht=qr&chl=" + result.boxerId;
+
+let qrImg = document.getElementById("qrImage");
+
+qrImg.src = qrUrl;
+
+qrImg.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

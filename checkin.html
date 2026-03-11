@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Arches ABC Check In</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#111;
+color:white;
+padding:40px;
+text-align:center;
+}
+
+h1{
+color:red;
+}
+
+input{
+display:block;
+margin:20px auto;
+padding:12px;
+width:250px;
+font-size:16px;
+}
+
+button{
+padding:12px;
+background:red;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+#status{
+margin-top:20px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Arches Amateur Boxing Club</h1>
+
+<h2>Confirm Your Attendance</h2>
+
+<p>Enter your Boxer ID</p>
+
+<input id="boxerId" placeholder="Example: ARCHES001">
+
+<button onclick="checkIn()">Check In</button>
+
+<p id="status"></p>
+
+
+<script>
+
+const sheetUrl = "https://script.google.com/macros/s/AKfycbwUUOhiHGQon-Ch0_MpsGmD30qFDEN0Q4IPakbP7ScnH0_gAPuUDCBlTg_ExzkBBBN5_Q/exec";
+
+
+async function checkIn(){
+
+let boxerId = document.getElementById("boxerId").value;
+
+let data = {
+
+action:"checkIn",
+name:boxerId
+
+};
+
+try{
+
+await fetch(sheetUrl,{
+
+method:"POST",
+body:JSON.stringify(data)
+
+});
+
+document.getElementById("status").innerText =
+"✅ Check-in successful";
+
+}catch{
+
+document.getElementById("status").innerText =
+"❌ Check-in failed";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
